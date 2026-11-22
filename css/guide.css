@@ -1,5 +1,7 @@
 /* 案内の部品（2026-11-22）：アクセス・泊まる・食べる、表紙の入口・質問・協賛。色と書体は style.css の変数だけを使う */
 body{line-break:strict;overflow-wrap:anywhere}
+.jb{word-break:keep-all;overflow-wrap:anywhere}
+j-b{white-space:nowrap}
 p,li,dd,td,small,summary,.way{text-wrap:pretty}
 h1,h2,h3,h4{text-wrap:balance;word-break:auto-phrase}
 .hd-nav a[aria-current="page"]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px;text-decoration-color:var(--shu)}
@@ -35,7 +37,7 @@ h1,h2,h3,h4{text-wrap:balance;word-break:auto-phrase}
 .key-list li::before{content:counter(k);grid-row:span 2;width:30px;height:30px;border-radius:50%;background:var(--shu);font-family:var(--en);font-weight:700;display:grid;place-items:center;line-height:1}
 .key-list b{font-weight:900;font-size:16px;line-height:1.6}
 .key-list span{font-size:13.5px;line-height:1.75;color:rgba(247,238,220,.86)}
-@media (min-width:900px){.key-list{grid-template-columns:repeat(3,1fr);gap:28px}.key-list li{border:0;padding:20px 0;align-content:start}}
+@media (min-width:1000px){.key-list{grid-template-columns:repeat(3,1fr);gap:28px}.key-list li{border:0;padding:20px 0;align-content:start}}
 
 /* ── 節 ── */
 .gd{padding:40px 0}
@@ -69,7 +71,6 @@ h1,h2,h3,h4{text-wrap:balance;word-break:auto-phrase}
 .mode{grid-area:mode;align-self:start;margin-top:2px;text-align:center;font-size:11.5px;font-weight:700;line-height:24px;height:24px;border-radius:6px;color:#fff;background:var(--ai)}
 .m-air{background:var(--shu)}
 .m-bus{background:var(--yama-d)}
-.m-car{background:var(--mute)}
 .dur{grid-area:dur;color:var(--ai);font-weight:900;font-size:16px;line-height:1.65}
 .way{grid-area:way;font-size:13.5px;line-height:1.7}
 .way small{display:block;font-size:12px;line-height:1.65}
@@ -87,9 +88,14 @@ h1,h2,h3,h4{text-wrap:balance;word-break:auto-phrase}
 .mini-tbl caption{font-weight:700;color:var(--shu);font-size:12px}
 .mini-tbl th{font-size:11px;color:var(--mute);border-bottom:1px solid rgba(31,78,124,.2)}
 .mini-tbl td{font-family:var(--en);border-bottom:1px solid rgba(31,78,124,.1)}
-.car{margin-top:16px;border:1.5px dashed rgba(31,78,124,.35);border-radius:var(--r);padding:16px 18px;font-size:13.5px;line-height:1.85}
-.car h3{margin:0 0 4px;color:var(--ai);font-size:16px;font-weight:900}
-.car p:last-child{margin:0}
+.by-car{margin:16px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;background:var(--ai);color:var(--kinari);border-radius:14px;padding:6px 16px;font-size:13.5px;line-height:1.7}
+.by-car b{flex:none;background:var(--shu);border-radius:999px;padding:0 12px;font-size:12px;line-height:24px}
+.by-links{margin-left:auto;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 18px}
+.by-car a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--kin);font-weight:700;text-decoration:none}
+.by-car a::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:translateY(-2px) rotate(45deg)}
+.by-car-top{margin-top:0}
+.by-car-top b{margin:10px 0}
+.by-car+.sub-h{margin-top:22px}
 
 /* ── 2枚並び ── */
 .pair{display:grid;gap:14px}
@@ -104,7 +110,7 @@ h1,h2,h3,h4{text-wrap:balance;word-break:auto-phrase}
 .leg-names{display:inline-block;margin:0;font-size:12px;color:var(--mute)}
 .leg h3,.back h3,.usual h3{margin:8px 0 12px;font-weight:900;font-size:21px;line-height:1.5;color:var(--ai)}
 .back h3,.usual h3{margin-top:0}
-.back h3 small,.usual h3 small{display:inline-block;margin-left:10px;font-size:12px}
+.leg h3 small,.back h3 small,.usual h3 small{display:inline-block;margin-left:10px;font-size:12px}
 .line{list-style:none;margin:0 0 14px;padding:0}
 .line li{position:relative;padding:0 0 14px 26px;display:flex;flex-direction:column;line-height:1.6}
 .line li:last-child{padding:0 0 0 26px}
@@ -252,3 +258,45 @@ h1,h2,h3,h4{text-wrap:balance;word-break:auto-phrase}
 .sponsor .sp-text p:last-child{margin:0}
 .sponsor .btn{justify-self:start;background:var(--kinari);color:var(--ai)}
 @media (min-width:900px){.sponsor{padding:52px 0}.sponsor-in{grid-template-columns:300px 1fr auto;gap:36px}}
+
+/* ── 車での行き方 ── */
+.usual>p{margin:0 0 8px;line-height:1.8}
+.drive{list-style:none;margin:0;padding:0;border-top:2px solid var(--ai)}
+.drive li{display:grid;grid-template-columns:44px 1fr auto;grid-template-areas:"f n m" "f w w";gap:2px 12px;align-items:center;padding:10px 0;border-bottom:1px solid rgba(31,78,124,.2)}
+.drive img{grid-area:f;width:44px;height:44px}
+.drive-name{grid-area:n;line-height:1.5}
+.drive-name b{color:var(--ai);font-weight:900;font-size:16px}
+.drive-name small{margin-left:8px;font-size:12px}
+.drive-way{grid-area:w;font-size:12.5px;line-height:1.65;color:var(--mute)}
+.drive-way b{display:block;color:var(--ink);font-weight:700;font-size:13.5px}
+.drive .ex{grid-area:m;justify-self:end;display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+.other{margin-top:20px}
+@media (max-width:599px){.sub-h small{display:block;margin-left:0;line-height:1.7}}
+.other .pair{padding-bottom:4px}
+.other .usual{background:var(--kinari)}
+.other .src{padding-bottom:12px;margin-top:8px}
+@media (min-width:760px){
+  .drive li{grid-template-columns:44px 170px 1fr auto;grid-template-areas:"f n w m";gap:0 18px}
+  .drive-way{font-size:13.5px}
+  .drive-way b{display:inline;margin-left:18px;font-size:14px}
+}
+
+/* ── レンタカー ── */
+.jump a:last-child:nth-child(odd){grid-column:1/-1}
+.sub-first{margin-top:0}
+.rent .inn{background:var(--paper)}
+.rent .inn-p{display:block}
+.rent .inn-p li{display:grid;grid-template-columns:5.5em 1fr;align-items:baseline;padding:4px 0;border-bottom:1px solid rgba(31,78,124,.12)}
+.rent .inn-p b{font-size:14.5px;white-space:nowrap}
+.ways b.last{display:block;font-size:13.5px;color:var(--shu)}
+#rental .leg{background:var(--paper)}
+.ways{list-style:none;margin:0 0 4px;padding:0}
+.ways li{display:flex;flex-direction:column;padding:8px 0;border-bottom:1px solid rgba(31,78,124,.14);line-height:1.65}
+.ways li:last-child{border:0}
+.ways b{color:var(--ai);font-weight:900;font-size:15px}
+.ways span{font-size:13px}
+.note a{color:var(--ai);font-weight:700;text-underline-offset:4px}
+.tips{list-style:none;margin:0;padding:0;border-top:2px solid var(--ai);font-size:13.5px;line-height:1.8}
+.tips li{padding:10px 0;border-bottom:1px solid rgba(31,78,124,.2)}
+.tips b{display:block;color:var(--ai);font-weight:900;font-size:15px}
+@media (min-width:900px){.tips li{display:grid;grid-template-columns:260px 1fr;gap:18px}}
