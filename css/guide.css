@@ -65,12 +65,12 @@ h1,h2,h3,h4{text-wrap:balance;word-break:auto-phrase}
 .froms{border-top:2px solid var(--ai)}
 .from{display:grid;grid-template-columns:1fr;padding:12px 0;border-bottom:1px solid rgba(31,78,124,.2);gap:4px 16px}
 .from h3{margin:0;font-weight:900;font-size:18px;line-height:1.6;color:var(--ai)}
-.from h3 small{margin-left:4px;font-size:11px}
+.from h3 small{margin-left:4px;font-size:12px}
 .from ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .from li{display:grid;grid-template-columns:52px 1fr;grid-template-areas:"mode dur" "mode way";column-gap:10px;align-items:start}
-.mode{grid-area:mode;align-self:start;margin-top:2px;text-align:center;font-size:11.5px;font-weight:700;line-height:24px;height:24px;border-radius:6px;color:#fff;background:var(--ai)}
+.mode{grid-area:mode;align-self:start;margin-top:2px;text-align:center;font-size:12px;font-weight:700;line-height:24px;height:24px;border-radius:6px;color:#fff;background:var(--ai)}
 .m-air{background:var(--shu)}
-.m-bus{background:var(--yama-d)}
+.m-bus{background:#A36A14}
 .dur{grid-area:dur;color:var(--ai);font-weight:900;font-size:16px;line-height:1.65}
 .way{grid-area:way;font-size:13.5px;line-height:1.7}
 .way small{display:block;font-size:12px;line-height:1.65}
@@ -85,8 +85,8 @@ h1,h2,h3,h4{text-wrap:balance;word-break:auto-phrase}
 .more>p{padding-bottom:14px;margin:8px 0 0;line-height:1.8}
 .two-tbl{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:520px}
 .mini-tbl{width:100%;border-collapse:collapse;font-size:14px;line-height:1.9;text-align:center}
-.mini-tbl caption{font-weight:700;color:var(--shu);font-size:12px}
-.mini-tbl th{font-size:11px;color:var(--mute);border-bottom:1px solid rgba(31,78,124,.2)}
+.mini-tbl caption{font-weight:700;color:var(--shu-t);font-size:12px}
+.mini-tbl th{font-size:12px;color:var(--mute);border-bottom:1px solid rgba(31,78,124,.2)}
 .mini-tbl td{font-family:var(--en);border-bottom:1px solid rgba(31,78,124,.1)}
 .by-car{margin:16px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;background:var(--ai);color:var(--kinari);border-radius:14px;padding:6px 16px;font-size:13.5px;line-height:1.7}
 .by-car b{flex:none;background:var(--shu);border-radius:999px;padding:0 12px;font-size:12px;line-height:24px}
@@ -121,12 +121,12 @@ h1,h2,h3,h4{text-wrap:balance;word-break:auto-phrase}
 .line b{color:var(--ai);font-weight:900;font-size:15.5px}
 .line span{color:var(--mute);font-size:12.5px}
 .caution{margin:12px 0 0;background:rgba(233,96,59,.1);border-radius:12px;padding:10px 14px}
-.caution b{display:block;color:var(--shu);font-weight:900}
+.caution b{display:block;color:var(--shu-t);font-weight:900}
 .times{list-style:none;margin:0 0 12px;padding:0}
 .times li{display:grid;grid-template-columns:9em 1fr;column-gap:8px;padding:7px 0;border-bottom:1px solid rgba(31,78,124,.14);line-height:1.6;align-items:baseline}
 .times span{font-weight:700}
 .times b{color:var(--ai);font-weight:900;font-size:15px}
-.times small{grid-column:2;font-size:11.5px}
+.times small{grid-column:2;font-size:12px}
 .usual dl{margin:0 0 12px}
 .usual dl div{display:grid;grid-template-columns:8.5em 1fr;padding:8px 0;border-bottom:1px solid rgba(31,78,124,.14);line-height:1.7}
 .usual dt{font-weight:700;color:var(--ai)}
@@ -141,7 +141,7 @@ h1,h2,h3,h4{text-wrap:balance;word-break:auto-phrase}
 .hotels tbody th{grid-column:1/-1;text-align:left;font-weight:700}
 .hotels tbody th .ex{font-size:15.5px;font-weight:900}
 .hotels td{padding:0}
-.hotels td::before{content:attr(data-l);display:block;color:var(--mute);font-size:11px}
+.hotels td::before{content:attr(data-l);display:block;color:var(--mute);font-size:12px}
 .hotels td:nth-child(2){grid-area:3/1}
 .hotels td:nth-child(3){grid-area:2/1}
 .hotels td:nth-child(4){grid-area:2/2}
@@ -149,7 +149,7 @@ h1,h2,h3,h4{text-wrap:balance;word-break:auto-phrase}
 .hotels .p b{color:var(--ai);font-size:17px;font-family:var(--en);font-weight:700;letter-spacing:.02em}
 .incl{font-size:12px;color:var(--mute)}
 .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
-.tags i{font-style:normal;font-size:11px;font-weight:700;line-height:20px;padding:0 9px;border-radius:999px;border:1px solid rgba(31,78,124,.3);color:var(--ai)}
+.tags i{font-style:normal;font-size:12px;font-weight:700;line-height:20px;padding:0 9px;border-radius:999px;border:1px solid rgba(31,78,124,.3);color:var(--ai)}
 .tags i.t-yu{background:var(--ai);border-color:var(--ai);color:var(--kinari)}
 @media (min-width:900px){
   .hotels thead{position:static;width:auto;height:auto;clip-path:none;display:table-header-group}
@@ -177,12 +177,12 @@ h1,h2,h3,h4{text-wrap:balance;word-break:auto-phrase}
 .area-hd span img{width:36px;height:36px}
 .inns{display:grid;gap:10px}
 .inn{background:var(--kinari);border-radius:14px;padding:14px 16px;font-size:13px;line-height:1.75}
-.inn-kind{margin:0;color:var(--shu);font-weight:700;font-size:11.5px;line-height:1.6}
+.inn-kind{margin:0;color:var(--shu-t);font-weight:700;font-size:12px;line-height:1.6}
 .inn h4{margin:2px 0 8px;font-size:15.5px;line-height:1.6}
 .inn h4 .ex{font-weight:900}
 .inn-p{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-wrap:wrap;gap:2px 18px;line-height:1.5}
 .inn-p li{display:flex;flex-direction:column}
-.inn-p span{font-size:11px;color:var(--mute)}
+.inn-p span{font-size:12px;color:var(--mute)}
 .inn-p b{font-size:16px;color:var(--ai)}
 .inn>p:last-child{margin:0}
 @media (min-width:680px){.inns{grid-template-columns:1fr 1fr}}
@@ -197,10 +197,10 @@ h1,h2,h3,h4{text-wrap:balance;word-break:auto-phrase}
 .food-lead{margin:8px 0 6px;font-weight:700}
 .food ul{list-style:none;margin:0 0 8px;padding:0}
 .food li{padding:5px 0;border-bottom:1px solid rgba(31,78,124,.12)}
-.food li b{color:var(--shu);margin-right:10px}
+.food li b{color:var(--shu-t);margin-right:10px}
 .food-links{margin:auto 0 0;display:flex;flex-wrap:wrap;gap:0 14px;line-height:2.5}
 @media (min-width:680px){.foods{grid-template-columns:1fr 1fr}}
-@media (min-width:1080px){.foods{grid-template-columns:repeat(4,1fr);gap:14px}}
+@media (min-width:1080px){.foods{grid-template-columns:repeat(3,1fr);gap:14px}}
 .himeji{margin-top:12px;background:var(--ai);color:var(--kinari);border-radius:var(--r);padding:14px 18px;font-size:13.5px;line-height:1.8}
 .himeji p{margin:0;display:flex;flex-wrap:wrap;gap:0 16px}
 .himeji b{color:var(--kin)}
@@ -229,7 +229,7 @@ h1,h2,h3,h4{text-wrap:balance;word-break:auto-phrase}
 .guide a:nth-child(3){background:var(--ai-d)}
 .guide a:nth-child(4){background:var(--ai-n)}
 .guide b{font-weight:900;font-size:16.5px;white-space:nowrap}
-.guide span{font-size:11.5px;opacity:.9}
+.guide span{font-size:12px;opacity:.9}
 .guide a::after{content:"";position:absolute;right:14px;top:50%;width:8px;height:8px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:translateY(-50%) rotate(-45deg)}
 @media (min-width:860px){.guide{grid-template-columns:repeat(4,1fr)}.guide a{min-height:104px;padding:18px 40px 18px clamp(20px,2.6vw,40px)}.guide b{font-size:19px}.guide span{font-size:12.5px}}
 .prog-more:not([href^="#"])::after{transform:rotate(-45deg)}
@@ -237,7 +237,7 @@ h1,h2,h3,h4{text-wrap:balance;word-break:auto-phrase}
 .course-name .ph{vertical-align:baseline}
 .about-hito{margin:18px 0 0;padding:0 0 0 14px;border-left:3px solid var(--shu);font-weight:700;color:var(--ai);line-height:1.85}
 .prog-links{margin-top:auto;display:flex;flex-wrap:wrap;gap:0 20px}
-.course-go{display:inline-block;margin:0 0 8px;font-size:11.5px;font-weight:700;line-height:22px;padding:0 10px;border-radius:999px;background:rgba(31,78,124,.1);color:var(--ai)}
+.course-go{display:inline-block;margin:0 0 8px;font-size:12px;font-weight:700;line-height:22px;padding:0 10px;border-radius:999px;background:rgba(31,78,124,.1);color:var(--ai)}
 
 /* ── 表紙：よくある質問・協賛 ── */
 .faq{background:var(--kinari-d)}
@@ -289,7 +289,7 @@ h1,h2,h3,h4{text-wrap:balance;word-break:auto-phrase}
 .rent .inn-p{display:block}
 .rent .inn-p li{display:grid;grid-template-columns:5.5em 1fr;align-items:baseline;padding:4px 0;border-bottom:1px solid rgba(31,78,124,.12)}
 .rent .inn-p b{font-size:14.5px;white-space:nowrap}
-.ways b.last{display:block;font-size:13.5px;color:var(--shu)}
+.ways b.last{display:block;font-size:13.5px;color:var(--shu-t)}
 #rental .leg{background:var(--paper)}
 .ways{list-style:none;margin:0 0 4px;padding:0}
 .ways li{display:flex;flex-direction:column;padding:8px 0;border-bottom:1px solid rgba(31,78,124,.14);line-height:1.65}
@@ -303,10 +303,16 @@ h1,h2,h3,h4{text-wrap:balance;word-break:auto-phrase}
 @media (min-width:900px){.tips li{display:grid;grid-template-columns:260px 1fr;gap:18px}}
 
 /* 2026-12-22 幅320で入口の札の小さい字と表の見出しが折れたのを直す */
-@media (max-width:360px){.guide a{padding:14px 26px 14px 12px}.guide span{font-size:11px}}
+@media (max-width:360px){.guide a{padding:14px 26px 14px 12px}.guide span{font-size:12px}}
 .hotels thead th{white-space:nowrap}
 /* 小見出しの添え書きを見出しの外に置き、広い幅では同じ行、狭い幅では次の行に */
 .sub-hd{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px;margin:28px 0 10px}
 .sub-hd .sub-h{margin:0}
 .sub-hd small{font-size:12px;font-weight:900;line-height:1.5;color:var(--ai)}
 @media (max-width:599px){.sub-hd small{flex-basis:100%;line-height:1.7}}
+
+/* 2026-12-22 総点検：項目が4つの帯は横4列・札の地をページの地と分ける・押す所を広げる */
+@media (min-width:1000px){.key-list.key-4{grid-template-columns:repeat(4,1fr);gap:24px}}
+.gd:not(.gd-d) .inn,.gd:not(.gd-d) .bath{background:var(--paper)}
+.inn h4 .ex,.bath h3 .ex{display:inline-block;padding:2px 0}
+.guide a:nth-child(2){color:#fff}.guide a:nth-child(2) span{opacity:1}

@@ -22,9 +22,9 @@
     let a = t; for (let i = 0; i < 8; i++) { const x = 3 * (1 - a) * (1 - a) * a * x1 + 3 * (1 - a) * a * a * x2 + a * a * a - t, dx = 3 * (1 - a) * (1 - a) * x1 + 6 * (1 - a) * a * (x2 - x1) + 3 * a * a * (1 - x2); if (Math.abs(x) < 1e-5 || !dx) break; a = Math.min(1, Math.max(0, a - x / dx)); }
     return 3 * (1 - a) * (1 - a) * a * y1 + 3 * (1 - a) * a * a * y2 + a * a * a;
   };
-  function growLine(src, target, n) {
+  function growLine(src, target, n, back) {
     const L = src.getTotalLength(), pts = [];
-    for (let i = 0; i <= n; i++) { const q = src.getPointAtLength(L * i / n); pts.push(`${q.x.toFixed(1)} ${q.y.toFixed(1)}`); }
+    for (let i = 0; i <= n; i++) { const q = src.getPointAtLength(L * (back ? n - i : i) / n); pts.push(`${q.x.toFixed(1)} ${q.y.toFixed(1)}`); }
     let shown = 0, raf = 0;
     const draw = f => { shown = Math.min(1, Math.max(0, f)); const k = Math.round(shown * n); target.setAttribute('d', k < 1 ? 'M-9999 -9999' : 'M' + pts.slice(0, k + 1).join('L')); };
     const to = (f, ms, ease, delay = 0) => {
@@ -36,7 +36,7 @@
     return { draw, to, get shown() { return shown; } };
   }
 
-  /* ── 表紙：印の中の道筋を、鳥取から宍粟へ描き進める ── */
+  /* ── 表紙：印の中の道筋を、宍粟から鳥取へ（南から北へ）描き進める。元の線は鳥取が始まりなので逆から取る ── */
   const road = $('#heroRoad');
   if (road && window.ROAD) {
     const R = window.ROAD.paths, m = R[0].m, tr = `matrix(${m.join(' ')})`;
@@ -44,7 +44,7 @@
     const reveal = el('path', { d: 'M-9999 -9999', transform: tr, fill: 'none', stroke: '#fff', 'stroke-width': 80, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, mask);
     const g = el('g', { mask: 'url(#roadMask)' }, road);
     const drawn = R.map(p => el('path', { d: p.d, transform: tr, fill: 'none', stroke: p.stroke, 'stroke-width': p.w, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', ...(p.dash ? { 'stroke-dasharray': p.dash } : {}) }, g));
-    const grow = growLine(drawn[0], reveal, 600);
+    const grow = growLine(drawn[0], reveal, 600, true);
     if (reduce) grow.draw(1);
     else {
       const start = () => grow.to(1, 2600, bez(.45, .05, .25, 1), 350);

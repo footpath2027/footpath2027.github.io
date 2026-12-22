@@ -5,6 +5,8 @@
   const seg = new Intl.Segmenter('ja', { granularity: 'word' });
   const hira = /^[ぁ-んー]+$/, kanji = /^[一-龠々]+$/, kata = /^[ァ-ヴー]+$/;
   const tail = new Set('から まで より ので など ます です ました ません でした ください できます なります かかり られる られ れる ながら けれど について による として'.split(' '));
+  /* 前の句から離すと読みにくい語（参加する／方・決まり／しだい・この／ページ・大／ホール） */
+  const cling = new Set('方 中 後 前 上 とき ごろ しだい ため こと'.split(' ')), lead = new Set('この その あの 大'.split(' ')), joshi = new Set('に を は が で と も の へ'.split(' '));
   function phrases(text) {
     const out = [];
     let cur = '', last = '', hold = false;
@@ -14,13 +16,17 @@
         const size = cur.length + w.length;
         if (/^[\s、。，．,.:：）)」』】〉！？!?・〜～%％→-]/.test(w)) join = true;
         else if (/[、。！？!?・\s→]$/.test(last)) join = false;
+        else if (/^[このそのあの]{2}$/.test(w) && lead.has(w)) join = false;
+        else if (last === 'の' && w.length === 1 && kanji.test(w)) join = size <= 8;
         else if (hira.test(w) && (w.length < 3 || tail.has(w))) join = true;
         else if (/[0-9０-９.,:：\/-]$/.test(last)) join = true;
+        else if (cling.has(w) && /[ぁ-ん0-9]$/.test(last) && size <= 12) join = true;
+        else if (lead.has(last) && size <= 9) join = true;
         else if (kanji.test(w) && kanji.test(last)) join = size <= 7;
         else if (kata.test(w) && kata.test(last)) join = size <= 11;
       }
       if (join) cur += w; else { out.push(cur); cur = w; }
-      hold = /^[（(「『【〈]$/.test(w) || ((w === 'お' || w === 'ご') && !hira.test(last));
+      hold = /^[（(「『【〈]$/.test(w) || ((w === 'お' || w === 'ご') && (!hira.test(last) || joshi.has(last)));
       last = w;
     }
     if (cur) out.push(cur);
