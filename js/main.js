@@ -64,7 +64,7 @@
     const cx = mark.left - hb.left + mark.width / 2, cy = mark.top - hb.top + mark.height / 2, cr = mark.width / 2;
     hero.style.setProperty('--cx', `${cx}px`); hero.style.setProperty('--cy', `${cy}px`);
     const boxes = [...$$('.hero-theme span, .hero-sub, .hero-date-en, .hero-date-ja, .hero-venue')].map(e => { const b = e.getBoundingClientRect(); return [b.left - hb.left, b.top - hb.top, b.right - hb.left, b.bottom - hb.top]; });
-    const kinds = Object.keys(KIGO).filter(k => !k.startsWith('札_')).concat(['札_鳥取', '札_若桜', '札_飯見', '札_三方', '札_伊和', '札_山崎', '札_宇原']);
+    const kinds = Object.keys(KIGO).filter(k => !k.startsWith('札_')).concat(['札_鳥取', '札_飯見', '札_三方', '札_伊和', '札_山崎', '札_宇原']);
     const placed = [], want = W < 700 ? 16 : 34, gap = W < 700 ? 10 : 18;
     let tries = 0;
     while (placed.length < want && tries++ < 4000) {

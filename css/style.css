@@ -1,4 +1,4 @@
-/* 全国フットパスの集い2027 in 因幡・播磨 ── 色はポスター（ポスターA）と印にそろえる */
+/* 全国フットパスの集い2027 in 播磨・因幡 ── 色はポスター（ポスターA）と印にそろえる */
 :root{
   --yama:#EDB54A;--yama-d:#C98A2C;--kin:#F4C24D;
   --ai:#1F4E7C;--ai-d:#173A5E;--ai-n:#122E4B;--sora:#2E78AE;
@@ -192,6 +192,7 @@ small{font-weight:500;font-size:.82em;color:var(--mute)}
 .prog-item{display:flex;align-items:baseline;gap:10px;font-weight:900;font-size:17px;color:var(--ai);margin:0 0 8px}
 .prog-item i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--shu);transform:translateY(-1px)}
 .prog-item span{font-weight:700;font-size:13px;color:var(--mute)}
+.prog-item b{flex:none;font-weight:inherit}
 .mini-grid{display:grid;gap:4px 18px;margin:0 0 14px 19px;padding:12px 16px;background:var(--paper);border-radius:14px}
 .prog-area{font-size:12px;font-weight:700;color:var(--shu);margin:4px 0 2px}
 .mini{list-style:none;margin:0;padding:0}
@@ -202,6 +203,9 @@ small{font-weight:500;font-size:.82em;color:var(--mute)}
 .six li{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px}
 .six img{width:100%;max-width:56px;height:auto;aspect-ratio:1}
 .six b{color:var(--ai)}
+.six.five{grid-template-columns:repeat(5,1fr)}
+.fuda-tmp{display:grid;place-items:center;box-sizing:border-box;border-radius:50%;background:var(--kinari);border:4px solid var(--ai);color:var(--ai);font-family:var(--ja);font-weight:900;line-height:1}
+.six .fuda-tmp{width:100%;max-width:56px;aspect-ratio:1;font-size:22px}
 .prog-meta{margin:0;display:grid;gap:0;border-top:1px solid rgba(31,78,124,.14)}
 .prog-meta div{display:grid;grid-template-columns:6em 1fr;font-size:14px;align-items:center;padding:8px 0;border-bottom:1px solid rgba(31,78,124,.14)}
 .prog-meta dt{font-weight:700;color:var(--ai)}
@@ -209,6 +213,7 @@ small{font-weight:500;font-size:.82em;color:var(--mute)}
 .prog-more{display:inline-flex;align-items:center;gap:8px;margin-top:auto;padding-top:14px;font-weight:700;color:var(--shu);text-decoration:none}
 .prog-more::after{content:"";width:8px;height:8px;border:solid var(--shu);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translateY(-3px)}
 @media (min-width:600px){.mini-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:400px){.mini-grid{margin-left:0}}
 @media (min-width:900px){.prog-grid{grid-template-columns:1fr 1fr;gap:24px}.prog{padding:30px 32px 28px}}
 
 /* ── コース（藍の地図） ── */
@@ -243,8 +248,12 @@ small{font-weight:500;font-size:.82em;color:var(--mute)}
 .course-fuda{position:absolute;right:14px;bottom:-28px;width:60px;height:60px;border-radius:50%;background:var(--kinari);padding:3px;box-shadow:0 4px 12px rgba(0,0,0,.18)}
 .course-body{padding:22px 20px 20px}
 .course-place{font-size:12px;font-weight:700;color:var(--shu);letter-spacing:.06em;margin:0 0 2px}
-.course-name{margin:0 0 8px;font-weight:900;font-size:clamp(19px,5.2vw,22px);line-height:1.45;color:var(--ai);letter-spacing:.03em;padding-right:52px}
+.course-name{margin:0 0 8px;font-weight:900;font-size:clamp(17px,5.2vw,22px);line-height:1.45;color:var(--ai);letter-spacing:.03em;padding-right:52px}
 .course-body p:last-child{margin:0;font-size:14.5px;line-height:1.9}
+.course-day{display:inline-block;font-size:11.5px;letter-spacing:.04em;line-height:1.6;border-radius:6px;padding:0 8px;margin-right:8px;color:#fff;background:var(--shu)}
+.course-day.d2{background:var(--ai)}
+.course-nophoto{position:absolute;inset:0;display:grid;place-items:center;border-radius:inherit;background:#2A5683;color:rgba(247,238,220,.75);font-weight:700;font-size:14px;letter-spacing:.08em}
+span.course-fuda.fuda-tmp{font-size:24px;padding:0;border-width:4px}
 .pass{margin:0;text-align:center;font-weight:700;font-size:13px;letter-spacing:.08em}
 .pass span{display:inline-block;color:var(--kin);border:1.5px dashed rgba(244,194,77,.8);border-radius:999px;padding:3px 16px;background:var(--ai)}
 .courses-meta{margin:4px 0 0;background:rgba(18,46,75,.6);border:1px solid rgba(247,238,220,.18);border-radius:var(--r);padding:6px 18px}
@@ -351,3 +360,13 @@ small{font-weight:500;font-size:.82em;color:var(--mute)}
   .phone img,.cmap .c-road{transition:none}
   .cmap .c-pin.is-on .c-ring{animation:none;opacity:1}
 }
+
+/* 2026-12-22 幅320〜390で題が語の途中で折れたのを直す */
+@media (max-width:340px){.hero-theme{font-size:25px}}
+.qa p a{white-space:nowrap}
+
+/* 2026-12-22 コースの紹介を1日目・2日目に分ける */
+.cday{margin:10px 0 -2px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;color:var(--kinari);font-weight:900;font-size:17px;line-height:1.5;letter-spacing:.06em}
+.cday:first-child{margin-top:0}
+.cday .course-day{margin:0;font-size:12.5px;padding:1px 10px}
+.cday .course-day.d2{background:var(--kinari);color:var(--ai)}

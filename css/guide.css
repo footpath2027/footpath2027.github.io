@@ -264,6 +264,7 @@ h1,h2,h3,h4{text-wrap:balance;word-break:auto-phrase}
 .drive{list-style:none;margin:0;padding:0;border-top:2px solid var(--ai)}
 .drive li{display:grid;grid-template-columns:44px 1fr auto;grid-template-areas:"f n m" "f w w";gap:2px 12px;align-items:center;padding:10px 0;border-bottom:1px solid rgba(31,78,124,.2)}
 .drive img{grid-area:f;width:44px;height:44px}
+.drive .fuda-tmp{grid-area:f;width:44px;height:44px;font-size:18px;border-width:3px}
 .drive-name{grid-area:n;line-height:1.5}
 .drive-name b{color:var(--ai);font-weight:900;font-size:16px}
 .drive-name small{margin-left:8px;font-size:12px}
@@ -300,3 +301,12 @@ h1,h2,h3,h4{text-wrap:balance;word-break:auto-phrase}
 .tips li{padding:10px 0;border-bottom:1px solid rgba(31,78,124,.2)}
 .tips b{display:block;color:var(--ai);font-weight:900;font-size:15px}
 @media (min-width:900px){.tips li{display:grid;grid-template-columns:260px 1fr;gap:18px}}
+
+/* 2026-12-22 幅320で入口の札の小さい字と表の見出しが折れたのを直す */
+@media (max-width:360px){.guide a{padding:14px 26px 14px 12px}.guide span{font-size:11px}}
+.hotels thead th{white-space:nowrap}
+/* 小見出しの添え書きを見出しの外に置き、広い幅では同じ行、狭い幅では次の行に */
+.sub-hd{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px;margin:28px 0 10px}
+.sub-hd .sub-h{margin:0}
+.sub-hd small{font-size:12px;font-weight:900;line-height:1.5;color:var(--ai)}
+@media (max-width:599px){.sub-hd small{flex-basis:100%;line-height:1.7}}
