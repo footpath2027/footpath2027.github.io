@@ -138,6 +138,7 @@ small{font-weight:500;font-size:max(.82em,12px);color:var(--mute)}
 .movie-play-i::after{content:"";position:absolute;left:33px;top:26px;border:16px solid transparent;border-left:24px solid #fff;border-right:0}
 .movie.is-playing .movie-play{display:none}
 .movie figcaption{margin-top:12px;font-size:13px;color:rgba(247,238,220,.85)}
+.movie-note{display:block;margin-top:8px;font-size:12px;line-height:1.75;color:rgba(247,238,220,.78)}
 .movie figcaption b{display:inline-block;background:var(--shu);color:#fff;border-radius:6px;padding:0 9px;margin-right:10px;font-size:12px}
 @media (min-width:900px){
   .kaido-shade{background:linear-gradient(90deg,rgba(18,46,75,.92) 0%,rgba(18,46,75,.72) 42%,rgba(18,46,75,.45) 100%)}
